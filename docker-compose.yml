@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: aje_postgres_db
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-retoDB}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: aje_backend
+    restart: always
+    environment:
+      - PORT=${BACKEND_PORT:-3000}
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_USER=${POSTGRES_USER:-postgres}
+      - DB_PASSWORD=${POSTGRES_PASSWORD:-postgres}
+      - DB_NAME=${POSTGRES_DB:-retoDB}
+      - RETOOL_API_URL=${RETOOL_API_URL}
+    ports:
+      - "${BACKEND_PORT:-3000}:3000"
+    depends_on:
+      - db
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: aje_frontend
+    restart: always
+    ports:
+      - "5173:5173"
+    environment:
+      # El navegador resolverá esto, por lo que localhost apunta a la máquina del host
+      - VITE_API_URL=http://localhost:3000/api
+    depends_on:
+      - backend
+      
+  sonarqube:
+    image: sonarqube:9.9.4-community
+    container_name: aje_sonarqube
+    restart: unless-stopped
+    ports:
+      - "9000:9000"
+    environment:
+      - SONAR_ES_BOOTSTRAP_CHECKS_DISABLE=true
+
+volumes:
+  postgres_data:
