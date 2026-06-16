@@ -1,27 +1,24 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import Layout from './components/Layout';
+import Home from './pages/Home';
 import ClientList from './pages/ClientList';
 import ClientForm from './pages/ClientForm';
 
 function App() {
   return (
     <Router>
-      <div className="container animate-fade-in">
-        <header className="flex justify-between items-center mb-6">
-          <div>
-            <h1 style={{ fontSize: '1.75rem', color: 'var(--primary)', marginBottom: '0.25rem' }}>AJE Challenge</h1>
-            <p style={{ color: 'var(--text-muted)' }}>Panel Administrativo de Clientes</p>
-          </div>
-        </header>
-
-        <main className="glass-panel" style={{ padding: '2rem' }}>
-          <Routes>
-            <Route path="/" element={<Navigate to="/clientes" replace />} />
-            <Route path="/clientes" element={<ClientList />} />
-            <Route path="/clientes/nuevo" element={<ClientForm />} />
-            <Route path="/clientes/editar/:id" element={<ClientForm />} />
-          </Routes>
-        </main>
-      </div>
+      <Routes>
+        <Route path="/" element={<Layout />}>
+          {/* Default redirect to home */}
+          <Route index element={<Navigate to="/home" replace />} />
+          
+          <Route path="home" element={<Home />} />
+          
+          <Route path="clientes" element={<ClientList />} />
+          <Route path="clientes/nuevo" element={<ClientForm />} />
+          <Route path="clientes/editar/:id" element={<ClientForm />} />
+        </Route>
+      </Routes>
     </Router>
   );
 }

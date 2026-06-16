@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   db:
     image: postgres:17-alpine
@@ -13,6 +11,8 @@ services:
       - "${POSTGRES_PORT:-5432}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    networks:
+      - aje_net
 
   backend:
     build:
@@ -21,17 +21,18 @@ services:
     container_name: aje_backend
     restart: always
     environment:
-      - PORT=${BACKEND_PORT:-3000}
-      - DB_HOST=db
-      - DB_PORT=5432
       - DB_USER=${POSTGRES_USER:-postgres}
       - DB_PASSWORD=${POSTGRES_PASSWORD:-postgres}
+      - DB_HOST=db
+      - DB_PORT=5432
       - DB_NAME=${POSTGRES_DB:-retoDB}
       - RETOOL_API_URL=${RETOOL_API_URL}
     ports:
       - "${BACKEND_PORT:-3000}:3000"
     depends_on:
       - db
+    networks:
+      - aje_net
 
   frontend:
     build:
@@ -40,12 +41,11 @@ services:
     container_name: aje_frontend
     restart: always
     ports:
-      - "5173:5173"
-    environment:
-      # El navegador resolverá esto, por lo que localhost apunta a la máquina del host
-      - VITE_API_URL=http://localhost:3000/api
+      - "${FRONTEND_PORT:-5173}:80"
     depends_on:
       - backend
+    networks:
+      - aje_net
       
   sonarqube:
     image: sonarqube:9.9.4-community
@@ -55,6 +55,12 @@ services:
       - "9000:9000"
     environment:
       - SONAR_ES_BOOTSTRAP_CHECKS_DISABLE=true
+    networks:
+      - aje_net
 
 volumes:
   postgres_data:
+
+networks:
+  aje_net:
+    driver: bridge

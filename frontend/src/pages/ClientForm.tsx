@@ -63,21 +63,22 @@ export default function ClientForm() {
   };
 
   return (
-    <div className="animate-fade-in" style={{ maxWidth: '600px', margin: '0 auto' }}>
-      <div className="flex items-center gap-4 mb-6">
-        <Link to="/clientes" className="btn btn-outline" style={{padding: '0.5rem', borderRadius: '50%'}}>
+    <div className="animate-fade-in mx-auto" style={{ maxWidth: '600px' }}>
+      <div className="d-flex align-items-center gap-3 mb-4">
+        <Link to="/clientes" className="btn btn-outline-secondary rounded-circle d-flex align-items-center justify-content-center p-2">
           <ArrowLeft size={20} />
         </Link>
-        <h2>{isEditing ? 'Editar Cliente' : 'Registrar Nuevo Cliente'}</h2>
+        <h2 className="h4 mb-0 fw-bold">{isEditing ? 'Editar Cliente' : 'Registrar Nuevo Cliente'}</h2>
       </div>
 
-      {error && <div className="mb-6 p-4 badge-danger" style={{borderRadius: 'var(--border-radius-sm)'}}>{error}</div>}
+      {error && <div className="alert alert-danger rounded-3 border-0 bg-opacity-10 text-danger mb-4">{error}</div>}
 
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-        <div>
-          <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 500 }}>Nombre Completo *</label>
+      <form onSubmit={handleSubmit}>
+        <div className="mb-3">
+          <label className="form-label fw-medium text-secondary">Nombre Completo *</label>
           <input 
             type="text" 
+            className="form-control form-control-lg fs-6"
             name="nombres" 
             value={formData.nombres} 
             onChange={handleChange} 
@@ -86,10 +87,11 @@ export default function ClientForm() {
           />
         </div>
         
-        <div>
-          <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 500 }}>Correo Electrónico *</label>
+        <div className="mb-3">
+          <label className="form-label fw-medium text-secondary">Correo Electrónico *</label>
           <input 
             type="email" 
+            className="form-control form-control-lg fs-6"
             name="email" 
             value={formData.email} 
             onChange={handleChange} 
@@ -98,10 +100,11 @@ export default function ClientForm() {
           />
         </div>
 
-        <div>
-          <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 500 }}>Teléfono</label>
+        <div className="mb-3">
+          <label className="form-label fw-medium text-secondary">Teléfono</label>
           <input 
             type="tel" 
+            className="form-control form-control-lg fs-6"
             name="telefono" 
             value={formData.telefono} 
             onChange={handleChange} 
@@ -109,16 +112,16 @@ export default function ClientForm() {
           />
         </div>
 
-        <div>
-          <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 500 }}>Estado *</label>
-          <select name="estado" value={formData.estado} onChange={handleChange}>
+        <div className="mb-4">
+          <label className="form-label fw-medium text-secondary">Estado *</label>
+          <select className="form-select form-select-lg fs-6" name="estado" value={formData.estado} onChange={handleChange}>
             <option value={1}>Activo</option>
             <option value={0}>Inactivo</option>
           </select>
         </div>
 
-        <div className="mt-6 flex justify-end">
-          <button type="submit" className="btn btn-primary" disabled={loading}>
+        <div className="d-flex justify-content-end mt-4">
+          <button type="submit" className="btn btn-primary btn-lg fs-6 d-inline-flex align-items-center gap-2" disabled={loading}>
             <Save size={18} /> {loading ? 'Guardando...' : 'Guardar Cliente'}
           </button>
         </div>
