@@ -7,6 +7,7 @@ import swaggerUi from 'swagger-ui-express';
 import { swaggerSpec } from './infrastructure/swagger/swagger.config';
 import clienteRoutes from './infrastructure/http/routes/cliente.routes';
 import { errorHandler } from './infrastructure/http/middlewares/errorHandler';
+import { metricsMiddleware, metricsEndpoint } from './infrastructure/http/middlewares/metrics.middleware';
 import { sequelize } from './infrastructure/database/sequelize';
 
 dotenv.config();
@@ -18,9 +19,13 @@ app.use(express.json());
 app.use(cors());
 app.use(helmet());
 app.use(morgan('dev'));
+app.use(metricsMiddleware); // Middleware de Observabilidad (Prometheus)
 
 // Documentación de Swagger
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+
+// Endpoint exclusivo para que Prometheus consuma las métricas
+app.get('/api/metrics', metricsEndpoint);
 
 // Rutas del reto
 app.use('/api/clientes', clienteRoutes);

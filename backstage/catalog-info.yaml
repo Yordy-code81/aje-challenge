@@ -1,0 +1,168 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: aje-challenge-backend
+  description: Backend Node.js para el panel administrativo de clientes de AJE
+  links:
+    - url: http://localhost:3001
+      title: Grafana Dashboard
+      icon: dashboard
+    - url: https://github.com/Yordy-code81/aje-challenge
+      title: Repositorio GitHub
+      icon: github
+  annotations:
+    grafana/dashboard-selector: "aje"
+    github.com/project-slug: Yordy-code81/aje-challenge
+spec:
+  type: service
+  lifecycle: experimental
+  owner: user:guest
+  system: aje-system
+  providesApis:
+    - aje-challenge-api
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: aje-challenge-frontend
+  description: Panel Web React para AJE
+  links:
+    - url: http://localhost:5173
+      title: Frontend App
+      icon: web
+    - url: https://github.com/Yordy-code81/aje-challenge
+      title: Repositorio GitHub
+      icon: github
+  annotations:
+    github.com/project-slug: Yordy-code81/aje-challenge
+spec:
+  type: website
+  lifecycle: experimental
+  owner: user:guest
+  system: aje-system
+  dependsOn:
+    - component:aje-challenge-backend
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: aje-challenge-api
+  description: Endpoints de la API REST para la gestión de Clientes AJE
+spec:
+  type: openapi
+  lifecycle: experimental
+  owner: user:guest
+  system: aje-system
+  definition: |
+    openapi: 3.0.0
+    info:
+      title: API REST - Gestión de Clientes AJE
+      version: 1.0.0
+      description: Documentación de los endpoints generada para el reto técnico de Fullstack
+    servers:
+      - url: http://localhost:3000
+        description: Servidor Local
+    paths:
+      /api/clientes:
+        post:
+          summary: Crear un cliente
+          tags:
+            - Clientes
+          requestBody:
+            required: true
+            content:
+              application/json:
+                schema:
+                  type: object
+                  properties:
+                    nombres:
+                      type: string
+                    email:
+                      type: string
+                    telefono:
+                      type: string
+                    estado:
+                      type: integer
+          responses:
+            '201':
+              description: Cliente creado exitosamente
+        get:
+          summary: Obtener todos los clientes activos
+          tags:
+            - Clientes
+          responses:
+            '200':
+              description: Lista de clientes
+      /api/clientes/{id}:
+        get:
+          summary: Obtener un cliente por id
+          tags:
+            - Clientes
+          parameters:
+            - in: path
+              name: id
+              required: true
+              schema:
+                type: integer
+          responses:
+            '200':
+              description: Cliente encontrado
+        put:
+          summary: Actualizar un cliente
+          tags:
+            - Clientes
+          parameters:
+            - in: path
+              name: id
+              required: true
+              schema:
+                type: integer
+          requestBody:
+            required: true
+            content:
+              application/json:
+                schema:
+                  type: object
+                  properties:
+                    nombres:
+                      type: string
+                    email:
+                      type: string
+                    telefono:
+                      type: string
+                    estado:
+                      type: integer
+          responses:
+            '200':
+              description: Cliente actualizado
+        delete:
+          summary: Eliminar un cliente
+          tags:
+            - Clientes
+          parameters:
+            - in: path
+              name: id
+              required: true
+              schema:
+                type: integer
+          responses:
+            '200':
+              description: Cliente eliminado
+    components:
+      schemas:
+        Cliente:
+          type: object
+          properties:
+            id:
+              type: integer
+            nombres:
+              type: string
+            email:
+              type: string
+            telefono:
+              type: string
+            fecha_creacion:
+              type: string
+              format: date-time
+            estado:
+              type: integer

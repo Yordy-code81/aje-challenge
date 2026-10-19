@@ -1,0 +1,112 @@
+openapi: 3.0.0
+info:
+  title: API REST - Gestión de Clientes AJE
+  version: 1.0.0
+  description: Documentación de los endpoints generada para el reto técnico de Fullstack
+servers:
+  - url: http://localhost:3000
+    description: Servidor Local
+paths:
+  /api/clientes:
+    post:
+      summary: Crear un cliente
+      tags:
+        - Clientes
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nombres:
+                  type: string
+                email:
+                  type: string
+                telefono:
+                  type: string
+                estado:
+                  type: integer
+      responses:
+        '201':
+          description: Cliente creado exitosamente
+    get:
+      summary: Obtener todos los clientes activos
+      tags:
+        - Clientes
+      responses:
+        '200':
+          description: Lista de clientes
+  /api/clientes/{id}:
+    get:
+      summary: Obtener un cliente por id
+      tags:
+        - Clientes
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Cliente encontrado
+    put:
+      summary: Actualizar un cliente
+      tags:
+        - Clientes
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nombres:
+                  type: string
+                email:
+                  type: string
+                telefono:
+                  type: string
+                estado:
+                  type: integer
+      responses:
+        '200':
+          description: Cliente actualizado
+    delete:
+      summary: Eliminar un cliente
+      tags:
+        - Clientes
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Cliente eliminado
+components:
+  schemas:
+    Cliente:
+      type: object
+      properties:
+        id:
+          type: integer
+        nombres:
+          type: string
+        email:
+          type: string
+        telefono:
+          type: string
+        fecha_creacion:
+          type: string
+          format: date-time
+        estado:
+          type: integer

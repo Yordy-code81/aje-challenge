@@ -1,0 +1,23 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: aje-challenge-backend
+  description: Backend Node.js para el panel administrativo de clientes de AJE
+  annotations:
+    grafana/dashboard-selector: "aje"
+spec:
+  type: service
+  lifecycle: experimental
+  owner: user:guest
+  system: aje-system
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: aje-challenge-frontend
+  description: Panel Web React para AJE
+spec:
+  type: website
+  lifecycle: experimental
+  owner: user:guest
+  system: aje-system
